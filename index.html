@@ -61,7 +61,7 @@ h2{font-size:clamp(27px,3.6vw,41px)}
 .head-block.center{margin-left:auto;margin-right:auto;text-align:center}
 
 /* buttons — matched to site */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fh);font-weight:600;font-size:16px;letter-spacing:-.01em;padding:16px 30px;border-radius:14px;cursor:pointer;border:none;transition:transform .18s,box-shadow .18s,filter .18s,background .18s,color .18s,border-color .18s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fh);font-weight:600;font-size:16px;letter-spacing:-.01em;padding:16px 30px;border-radius:14px;cursor:pointer;border:none;transition:transform .18s,box-shadow .18s,filter .18s,background .18s,color .18s,border-color .18s;white-space:normal;text-align:center}
 .btn svg{transition:transform .18s}
 .btn:hover svg{transform:translateX(3px)}
 .btn-primary{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff;box-shadow:0 16px 38px -16px rgba(47,111,224,.75)}
@@ -83,6 +83,15 @@ header.scrolled{border-bottom-color:var(--line-d);background:rgba(16,18,24,.95)}
 .nav-links a:hover{color:#fff}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:16px}
 .nav .btn{padding:12px 24px;font-size:15px}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:42px;padding:0 11px;background:transparent;border:1px solid var(--line-d);border-radius:10px;cursor:pointer}
+.burger span{display:block;height:2px;width:100%;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{display:none;flex-direction:column;padding:8px 24px 20px;border-top:1px solid var(--line-d);background:rgba(16,18,24,.98)}
+.mmenu.open{display:flex}
+.mmenu a{font-family:var(--fh);font-weight:600;color:#e7e9ee;padding:13px 4px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.mmenu a.btn{color:#fff;border-bottom:none;justify-content:center;margin-top:12px}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(820px 560px at 82% 6%,rgba(47,128,237,.26),transparent 62%),radial-gradient(620px 520px at 6% 104%,rgba(130,150,190,.14),transparent 60%),linear-gradient(158deg,#1b2334 0%,#16181f 58%,#121319 100%)}
@@ -190,15 +199,13 @@ footer{background:var(--bg-3);color:#fff;padding:56px 0 36px;border-top:1px soli
 .foot-col a:hover{color:var(--blue-soft)}
 .foot-bottom{padding-top:24px;color:#7c808a;font-size:13.5px}
 
-/* mobile sticky cta */
-.mcta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:12px 16px;background:rgba(16,18,24,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line-d)}
-.mcta .btn{width:100%}
-
 .rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 
 @media(max-width:960px){
   .nav-links{display:none}
+  .burger{display:flex}
+  .reg-desktop{display:none}
   .hero-inner{grid-template-columns:1fr;gap:20px}
   .hero-visual{position:static;align-self:auto;min-height:0;max-width:380px;margin:0 auto}
   .hero-visual img{position:static;transform:none;height:auto;width:100%;left:auto;top:auto}
@@ -212,12 +219,13 @@ footer{background:var(--bg-3);color:#fff;padding:56px 0 36px;border-top:1px soli
   .g3{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
-  body{font-size:16px;padding-bottom:76px}
+  body{font-size:16px}
   .g2,.g3,.aud,.feat-mini{grid-template-columns:1fr}
   .stats-grid{grid-template-columns:1fr 1fr}
   .orgbar{gap:26px}
   .hero-cta .btn{flex:1}
-  .mcta{display:block}
+  .feature-card{padding:28px 20px}
+  .feature-card .btn{width:100%}
   .foot-top{flex-direction:column}
   .step{grid-template-columns:44px 1fr;gap:16px;padding:22px}
   .step .no{width:44px;height:44px;font-size:18px}
@@ -240,9 +248,18 @@ footer{background:var(--bg-3);color:#fff;padding:56px 0 36px;border-top:1px soli
         <a href="#contacts">Контакты</a>
       </div>
       <div class="nav-right">
-        <a href="https://forms.gle/qhvrbWBHV4TuudUZ7" target="_blank" rel="noopener" class="btn btn-primary">Регистрация</a>
+        <a href="https://forms.gle/qhvrbWBHV4TuudUZ7" target="_blank" rel="noopener" class="btn btn-primary reg-desktop">Регистрация</a>
+        <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </nav>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="#program">Программа</a>
+    <a href="#audience">Для кого</a>
+    <a href="#objects">Объекты</a>
+    <a href="#trinity">Выгода</a>
+    <a href="#contacts">Контакты</a>
+    <a href="https://forms.gle/qhvrbWBHV4TuudUZ7" target="_blank" rel="noopener" class="btn btn-primary">Пройти регистрацию</a>
   </div>
 </header>
 
@@ -417,11 +434,14 @@ footer{background:var(--bg-3);color:#fff;padding:56px 0 36px;border-top:1px soli
   </div>
 </footer>
 
-<div class="mcta"><a href="https://forms.gle/qhvrbWBHV4TuudUZ7" target="_blank" rel="noopener" class="btn btn-primary">Пройти регистрацию на встречу</a></div>
-
 <script>
 var hdr=document.getElementById('top');
 window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>12)},{passive:true});
+var burger=document.getElementById('burger'),mmenu=document.getElementById('mmenu');
+if(burger){
+  burger.addEventListener('click',function(){var o=burger.classList.toggle('open');mmenu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  mmenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){burger.classList.remove('open');mmenu.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
+}
 (function(){
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
